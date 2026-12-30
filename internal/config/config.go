@@ -53,7 +53,7 @@ func Load() *Config {
 	_ = godotenv.Load()
 
 	port := getEnv("PORT", "8080")
-	frontendURL := strings.TrimRight(getEnv("FRONTEND_URL", "https://juli-fotografia-front.vercel.app"), "/")
+	frontendURL := strings.TrimRight(getEnv("FRONTEND_URL", "https://www.julietaph.workers.dev"), "/")
 
 	jwtSecret := strings.TrimSpace(os.Getenv("APP_JWT_SECRET"))
 	if jwtSecret == "" {
@@ -70,7 +70,7 @@ func Load() *Config {
 
 	originsRaw := getEnv(
 		"APP_CORS_ALLOWED_ORIGINS",
-		"http://localhost:*,http://127.0.0.1:*,https://localhost:*,https://127.0.0.1:*,https://*.workers.dev,https://*.julietamarateo.workers.dev,https://*.vercel.app,https://juli-fotografia-front-oafx.vercel.app,https://juli-fotografia-front.vercel.app",
+		"http://localhost:*,http://127.0.0.1:*,https://localhost:*,https://127.0.0.1:*,https://www.julietaph.workers.dev,https://*.julietaph.workers.dev,https://*.workers.dev,https://*.vercel.app",
 	)
 	var origins []string
 	for _, o := range strings.Split(originsRaw, ",") {
